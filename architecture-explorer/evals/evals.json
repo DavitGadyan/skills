@@ -1,0 +1,26 @@
+{
+  "skill_name": "architecture-explorer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "greenfield-fintech-architecture-page",
+      "prompt": "I've got a Next.js app for a payments reconciliation product — Postgres, a Node API, a queue worker that matches bank statements against invoices, Stripe webhooks coming in, and Datadog for monitoring. I need an Architecture page I can click through on a call with a prospect, where they can see each piece and understand why it costs what it costs. Build it.",
+      "expected_output": "An expandable-pipeline 3D explorer: architecture-data with 7-9 stages in request order for THIS domain (no invented RAG/LLM components), all four rationale fields per node, a guided tour, the bundled graph-3d/node-icons/detail-panel components installed, and integrity tests.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "debug-flat-unresponsive-graph",
+      "prompt": "I built a force-directed architecture graph with react-force-graph-3d and it looks completely flat, like a 2D flowchart. Also when I drag it, it snaps back to the middle a second later. And the nodes are basically invisible dots unless I zoom right in. What am I doing wrong?",
+      "expected_output": "Diagnoses all three: pinning two axes instead of one, auto-framing not standing down on user drag, and perspective-scaled nodes needing sizeAttenuation:false. Should give concrete code, not generic force-graph advice.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "static-diagram-should-decline",
+      "prompt": "Can you make me an architecture diagram of our microservices setup? I need to drop it into a slide for the board deck next Tuesday.",
+      "expected_output": "Recognises this is a static export, not an interactive explorer, and steers to draw.io/Mermaid rather than building a React view. The skill's 'When this is the wrong tool' section should win here.",
+      "files": []
+    }
+  ]
+}

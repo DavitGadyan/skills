@@ -1,0 +1,56 @@
+{
+ "skill_name": "architecture-design",
+ "evals": [
+  {
+   "id": 1,
+   "name": "azure-ticket-to-pr",
+   "prompt": "I'm bidding on an Upwork job. A fintech called PayFlow wants an automation where a ticket in Azure Boards gets turned into a pull request in Azure Repos by an AI agent. If the ticket is missing info, it should ask the person who created it. They're all-in on Azure and care a lot about security since they move money. Design the architecture and give me an HTML page I can show them on the call.",
+   "expected_output": "One self-contained HTML board: Azure icons, gateway in front of agent and model, clarification return path, popovers with exact Azure services, composites for gateway/agent.",
+   "files": [],
+   "assertions": [
+    "Delivers exactly one self-contained HTML page that works offline: no local file dependencies, icons embedded or inline (Google Fonts link allowed)",
+    "Cloud services are shown with official vendor architecture icon artwork (Azure/AWS/GCP icon packs), not generic shapes, emoji or letter badges",
+    "Left-clicking any component opens an info popover anchored next to that component, fully inside the viewport (a side panel or hover-only tooltip does not count)",
+    "Every component's details name the exact managed service, with tier/SKU where relevant",
+    "Every component's details say why it is there for this client (not just what it is)",
+    "Connections have arrowheads and labels saying what flows",
+    "No layout defects: components don't overlap, edge labels don't sit on components, edges don't run through unrelated components",
+    "A security gateway screens tickets before the agent and screens model calls before the model, and a clarification path back to the ticket author is drawn"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "aws-rag-support-bot",
+   "prompt": "need an architecture diagram for our customer support RAG bot on AWS: CloudFront in front, API Gateway, Lambda for the chat handler, Bedrock (Claude) for generation, OpenSearch Serverless as the vector store, DynamoDB for chat history, S3 for the source docs + an ingestion lambda that embeds them. html page with proper aws icons pls, and I want to click a component and see what it is / why we use it",
+   "expected_output": "One HTML board with official AWS icons, request path + ingestion path, click popovers with exact AWS services and tiers.",
+   "files": [],
+   "assertions": [
+    "Delivers exactly one self-contained HTML page that works offline: no local file dependencies, icons embedded or inline (Google Fonts link allowed)",
+    "Cloud services are shown with official vendor architecture icon artwork (Azure/AWS/GCP icon packs), not generic shapes, emoji or letter badges",
+    "Left-clicking any component opens an info popover anchored next to that component, fully inside the viewport (a side panel or hover-only tooltip does not count)",
+    "Every component's details name the exact managed service, with tier/SKU where relevant",
+    "Every component's details say why it is there for this client (not just what it is)",
+    "Connections have arrowheads and labels saying what flows",
+    "No layout defects: components don't overlap, edge labels don't sit on components, edges don't run through unrelated components",
+    "Both the query path (CloudFront \u2192 API Gateway \u2192 Lambda \u2192 Bedrock / OpenSearch / DynamoDB) and the ingestion path (S3 \u2192 ingestion Lambda \u2192 embeddings \u2192 OpenSearch) are drawn"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "gcp-stripe-webhooks",
+   "prompt": "Can you draw our payments webhook pipeline as an interactive architecture page? Stripe webhooks hit a Cloud Run receiver that verifies the signature and publishes to Pub/Sub. A Cloud Run worker consumes it, writes the ledger to Cloud SQL (Postgres) and events to BigQuery. Failed messages go to a dead-letter topic and we get a Slack alert. Secrets in Secret Manager. We're on GCP.",
+   "expected_output": "One HTML board mixing GCP icons with Stripe and Slack brand logos, DLQ path, click popovers.",
+   "files": [],
+   "assertions": [
+    "Delivers exactly one self-contained HTML page that works offline: no local file dependencies, icons embedded or inline (Google Fonts link allowed)",
+    "Cloud services are shown with official vendor architecture icon artwork (Azure/AWS/GCP icon packs), not generic shapes, emoji or letter badges",
+    "Left-clicking any component opens an info popover anchored next to that component, fully inside the viewport (a side panel or hover-only tooltip does not count)",
+    "Every component's details name the exact managed service, with tier/SKU where relevant",
+    "Every component's details say why it is there for this client (not just what it is)",
+    "Connections have arrowheads and labels saying what flows",
+    "No layout defects: components don't overlap, edge labels don't sit on components, edges don't run through unrelated components",
+    "The dead-letter path to a DLQ topic and the Slack alert are drawn, and Stripe and Slack appear with their brand logos"
+   ]
+  }
+ ]
+}
